@@ -1314,6 +1314,7 @@ body:not(.th-color):not(.th-motion):not(.dark) #hcards #aiCard, body:not(.th-col
     <div class="note" id="authMsg" role="alert" style="min-height:20px;color:#c0264b"></div>
     <button type="submit" class="btn" id="authBtn" data-i18n="authLogin">Log in</button>
     <button type="button" class="authLink" id="authSwitch" style="display:none" data-i18n="authToNew" onclick="authMode()">Create new account</button>
+    <button type="button" class="chip" style="align-self:center;margin-top:8px" data-i18n="fpBtn" onclick="window.fbForgot && fbForgot()"></button>
     </div>
     <div style="flex:1 0 auto;display:flex;flex-direction:column;justify-content:center">
     <p class="note" style="text-align:center" data-i18n="gNewHint"></p>
@@ -2178,12 +2179,15 @@ Object.assign(T.hi, { mqTitle: 'आज आप कैसा महसूस क�
 Object.assign(T.en, { setFeed: 'Set your feed' });
 Object.assign(T.gu, { setFeed: 'તમારી feed સેટ કરો' });
 Object.assign(T.hi, { setFeed: 'अपनी feed सेट करें' });
+Object.assign(T.en, { fpBtn: 'Forgot password?', fpAsk: 'Continue with the Google account you connected, then set a new password.', fpNone: 'No password account is connected to this Google account.', fpUser: 'Your username:' });
+Object.assign(T.gu, { fpBtn: 'Password ભૂલી ગયા?', fpAsk: 'તમે જોડેલા Google account થી આગળ વધો, પછી નવો password મૂકો.', fpNone: 'આ Google account સાથે કોઈ password વાળું account જોડાયેલું નથી.', fpUser: 'તમારું username:' });
+Object.assign(T.hi, { fpBtn: 'Password भूल गए?', fpAsk: 'जोड़े हुए Google account से आगे बढ़ें, फिर नया password रखें।', fpNone: 'इस Google account से कोई password वाला account जुड़ा नहीं है।', fpUser: 'आपका username:' });
 applyAll();
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, deleteUser, EmailAuthProvider, linkWithCredential, linkWithPopup, updatePassword, reauthenticateWithCredential, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, deleteUser, EmailAuthProvider, linkWithCredential, linkWithPopup, updatePassword, getAdditionalUserInfo, deleteUser as dropUser, reauthenticateWithCredential, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, collection, query, where, orderBy, limit, getDocs, onSnapshot, serverTimestamp, writeBatch, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2308,6 +2312,30 @@ window.fbChangePassword = async function () {
   if (pass.length < 6) { alert(t('authShort')); return; }
   try { await updatePassword(me, pass); alert(t('authDone')); }
   catch (e) { console.log(e); alert(e.code === 'auth/requires-recent-login' ? t('authRelog') : authError(e)); }
+};
+/* forgot password: prove who you are with the linked Google account, then set a new password */
+let resetting = false;
+window.fbForgot = async function () {
+  resetting = true;
+  try {
+    const res = await signInWithPopup(auth, new GoogleAuthProvider());
+    const u = res.user, info = getAdditionalUserInfo(res);
+    const pw = u.providerData.some(function (p) { return p.providerId === 'password'; });
+    if ((info && info.isNewUser) || !pw) {
+      if (info && info.isNewUser) await dropUser(u); else await signOut(auth);
+      alert(t('fpNone'));
+    } else {
+      const name = (u.providerData.filter(function (p) { return p.providerId === 'password'; })[0].email || '').split('@')[0];
+      let pass = prompt(t('fpUser') + ' ' + name + '\n' + t('authAsk'));
+      while (pass !== null && pass.length < 6) pass = prompt(t('authShort') + '\n' + t('authAsk'));
+      if (pass === null) await signOut(auth);
+      else { await updatePassword(u, pass); alert(t('authDone')); }
+    }
+  } catch (e) {
+    console.log(e);
+    if (!/popup-closed|cancelled-popup/.test(e.code || '')) alert(authError(e));
+  }
+  location.reload();
 };
 window.fbSetPassword = async function () {
   if (!me || hasPassword()) return;
@@ -2478,6 +2506,7 @@ function listenGone() {
 }
 
 onAuthStateChanged(auth, function (u) {
+  if (resetting) return;   // password reset in progress: do not set up a profile yet
   $('authBg').classList.toggle('off', !!u);
   try { if (u) localStorage.setItem('signedIn', '1'); else localStorage.removeItem('signedIn'); } catch (e) {}
   if (u) { $('auPass').value = ''; if (!signingUp) $('authMsg').textContent = ''; }
