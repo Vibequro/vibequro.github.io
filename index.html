@@ -1313,7 +1313,7 @@ body:not(.th-color):not(.th-motion):not(.dark) #hcards #aiCard, body:not(.th-col
     <p class="note" id="authHint" data-i18n="authKeep" style="display:none"></p>
     <div class="note" id="authMsg" role="alert" style="min-height:20px;color:#c0264b"></div>
     <button type="submit" class="btn" id="authBtn" data-i18n="authLogin">Log in</button>
-    <button type="button" class="authLink" id="authSwitch" style="display:none" data-i18n="authToNew" onclick="authMode()">Create new account</button>
+    <button type="button" class="authLink" id="authSwitch" data-i18n="authToNew" onclick="authMode()">Create new account</button>
     <button type="button" class="chip" style="align-self:center;margin-top:8px" data-i18n="fpBtn" onclick="window.fbForgot && fbForgot()"></button>
     </div>
     <div style="flex:1 0 auto;display:flex;flex-direction:column;justify-content:center">
@@ -2167,9 +2167,9 @@ Object.assign(T.hi, { gsScoreT: 'स्कोर', gsThis: 'इस हफ़्�
 Object.assign(T.en, { adBan: 'Ban user', adUnban: 'Remove ban', adBanned: 'Banned', adBanQ: 'Ban this user? They will not be able to post, comment, message or call.' });
 Object.assign(T.gu, { adBan: 'User ને બંધ કરો', adUnban: 'Ban હટાવો', adBanned: 'બંધ કરેલા', adBanQ: 'આ user ને બંધ કરવા છે? એ post, comment, message કે call નહીં કરી શકે.' });
 Object.assign(T.hi, { adBan: 'User को बंद करें', adUnban: 'Ban हटाएँ', adBanned: 'बंद किए गए', adBanQ: 'इस user को बंद करें? वह post, comment, message या call नहीं कर सकेगा।' });
-Object.assign(T.en, { gNewHint: 'New here? Continue with Google. Old users can log in above.', gLinkTitle: 'Connect Google', gLinkHint: 'Every account must have Google connected. It gets you back in if you forget your password.', gLinkBtn: 'Connect Google', gUsed: 'This Google account is already used by another account. Pick a different one.', gPassTitle: 'Create a password', gChange: 'Change password' });
-Object.assign(T.gu, { gNewHint: 'નવા છો? Google થી આગળ વધો. જૂના user ઉપરથી login કરે.', gLinkTitle: 'Google જોડો', gLinkHint: 'દરેક account સાથે Google જોડવું જરૂરી છે. Password ભૂલો તો એનાથી પાછા આવી શકશો.', gLinkBtn: 'Google જોડો', gUsed: 'આ Google account બીજા account માં વપરાયેલું છે. બીજું પસંદ કરો.', gPassTitle: 'Password બનાવો', gChange: 'Password બદલો' });
-Object.assign(T.hi, { gNewHint: 'नए हैं? Google से आगे बढ़ें। पुराने user ऊपर से login करें।', gLinkTitle: 'Google जोड़ें', gLinkHint: 'हर account में Google जोड़ना ज़रूरी है। Password भूलने पर इसी से वापस आ सकेंगे।', gLinkBtn: 'Google जोड़ें', gUsed: 'यह Google account किसी और account में है। दूसरा चुनें।', gPassTitle: 'Password बनाएँ', gChange: 'Password बदलें' });
+Object.assign(T.en, { gNewHint: 'New here? Tap “Create new account” first, then connect Google.', gLinkTitle: 'Connect Google', gLinkHint: 'Every account must have Google connected. It gets you back in if you forget your password.', gLinkBtn: 'Connect Google', gUsed: 'This Google account is already used by another account. Pick a different one.', gPassTitle: 'Create a password', gChange: 'Change password' });
+Object.assign(T.gu, { gNewHint: 'નવા છો? પહેલા “નવું account” બનાવો, પછી Google જોડો.', gLinkTitle: 'Google જોડો', gLinkHint: 'દરેક account સાથે Google જોડવું જરૂરી છે. Password ભૂલો તો એનાથી પાછા આવી શકશો.', gLinkBtn: 'Google જોડો', gUsed: 'આ Google account બીજા account માં વપરાયેલું છે. બીજું પસંદ કરો.', gPassTitle: 'Password બનાવો', gChange: 'Password બદલો' });
+Object.assign(T.hi, { gNewHint: 'नए हैं? पहले “नया account” बनाएँ, फिर Google जोड़ें।', gLinkTitle: 'Google जोड़ें', gLinkHint: 'हर account में Google जोड़ना ज़रूरी है। Password भूलने पर इसी से वापस आ सकेंगे।', gLinkBtn: 'Google जोड़ें', gUsed: 'यह Google account किसी और account में है। दूसरा चुनें।', gPassTitle: 'Password बनाएँ', gChange: 'Password बदलें' });
 Object.assign(T.en, { aiAsk: 'Ask anything…', keepSmile: 'Keep smiling', moodChange: 'Change', postsT: 'Posts' });
 Object.assign(T.gu, { aiAsk: 'કંઈ પણ પૂછો…', keepSmile: 'હસતા રહો', moodChange: 'બદલો', postsT: 'પોસ્ટ' });
 Object.assign(T.hi, { aiAsk: 'कुछ भी पूछें…', keepSmile: 'मुस्कुराते रहें', moodChange: 'बदलें', postsT: 'पोस्ट' });
@@ -2182,6 +2182,9 @@ Object.assign(T.hi, { setFeed: 'अपनी feed सेट करें' });
 Object.assign(T.en, { fpBtn: 'Forgot password?', fpAsk: 'Continue with the Google account you connected, then set a new password.', fpNone: 'No password account is connected to this Google account.', fpUser: 'Your username:' });
 Object.assign(T.gu, { fpBtn: 'Password ભૂલી ગયા?', fpAsk: 'તમે જોડેલા Google account થી આગળ વધો, પછી નવો password મૂકો.', fpNone: 'આ Google account સાથે કોઈ password વાળું account જોડાયેલું નથી.', fpUser: 'તમારું username:' });
 Object.assign(T.hi, { fpBtn: 'Password भूल गए?', fpAsk: 'जोड़े हुए Google account से आगे बढ़ें, फिर नया password रखें।', fpNone: 'इस Google account से कोई password वाला account जुड़ा नहीं है।', fpUser: 'आपका username:' });
+Object.assign(T.en, { gFirst: 'First create your account with a username and password, then connect Google.' });
+Object.assign(T.gu, { gFirst: 'પહેલા username અને password થી account બનાવો, પછી Google જોડો.' });
+Object.assign(T.hi, { gFirst: 'पहले username और password से account बनाएँ, फिर Google जोड़ें।' });
 applyAll();
 </script>
 
@@ -2227,8 +2230,14 @@ document.addEventListener('click', function () { $('convMenu').style.display = '
 /* ---- Sign in / out ---- */
 window.fbToggleAuth = async function () {
   if (me) { await signOut(auth); return; }
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-  catch (e) { alert(t('signErr') + ' (' + (e.code || e.message) + ')'); }
+  /* Google only logs in to an existing account: new people create a username and password first, then connect Google */
+  resetting = true;
+  try {
+    const res = await signInWithPopup(auth, new GoogleAuthProvider());
+    const info = getAdditionalUserInfo(res);
+    if (info && info.isNewUser) { await dropUser(res.user); alert(t('gFirst')); resetting = false; }
+    else location.reload();
+  } catch (e) { resetting = false; alert(t('signErr') + ' (' + (e.code || e.message) + ')'); }
 };
 
 /* Firebase needs an email, so each nickname gets a made-up address that is never shown or mailed */
@@ -2298,7 +2307,7 @@ async function addPassword(email, pass) {
 /* after sign-in: Google must be connected, then a password for the username */
 function gate() {
   const box = $('linkBg');
-  const mode = !me ? '' : !hasGoogle() ? 'link' : (myProfile.username && !hasPassword()) ? 'pass' : '';
+  const mode = !me ? '' : !hasGoogle() ? 'link' : '';
   box.style.display = mode ? 'flex' : 'none';
   if (!mode) return;
   $('linkTitle').textContent = t(mode === 'link' ? 'gLinkTitle' : 'gPassTitle');
@@ -2572,7 +2581,7 @@ window.fbRender = function () {
   const needAge = !!me && adultOk === false;
   $('acctTxt').textContent = me ? t('signedAs') + ' ' + myName() : t('notSignedIn');
   $('adminRow').style.display = (me && me.uid === ADMIN_UID) ? '' : 'none';
-  $('setPassRow').style.display = (me && !hasPassword()) ? '' : 'none';
+  $('setPassRow').style.display = 'none';   // adding a password to a Google account is refused by Firebase
   $('acctBtn').textContent = me ? t('signOut') : t('signIn');
   $('chatLogin').style.display = me ? 'none' : 'block';
   $('ageCard').style.display = needAge ? 'block' : 'none';
